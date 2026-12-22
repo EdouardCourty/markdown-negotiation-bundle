@@ -1,0 +1,11 @@
+framework:
+    secret: 'test'
+    test: true
+    http_method_override: false
+    handle_all_throwables: true
+    php_errors:
+        log: true
+    cache:
+        pools:
+            markdown_test_pool:
+                adapter: cache.adapter.array

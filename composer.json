@@ -1,0 +1,78 @@
+{
+    "name": "ecourty/markdown-negotiation-bundle",
+    "description": "Symfony bundle serving Markdown (Accept: text/markdown or .md) from Twig-rendered pages, for LLM agents and SEO/GEO.",
+    "type": "symfony-bundle",
+    "keywords": [
+        "symfony",
+        "bundle",
+        "markdown",
+        "content-negotiation",
+        "twig",
+        "llm",
+        "agents",
+        "seo"
+    ],
+    "require": {
+        "ext-dom": "*",
+        "league/html-to-markdown": "^5.1",
+        "php": ">=8.4",
+        "psr/cache": "^3.0",
+        "symfony/cache-contracts": "^3.0",
+        "symfony/config": "^8.1",
+        "symfony/css-selector": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/event-dispatcher-contracts": "^3.0",
+        "symfony/http-foundation": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/twig-bundle": "^8.1",
+        "symfony/yaml": "^8.1",
+        "twig/twig": "^3.21"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^12.0|^13.0",
+        "symfony/browser-kit": "^8.1",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/var-dumper": "^8.1",
+        "symfony/cache": "^8.1"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Ecourty\\MarkdownNegotiationBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ecourty\\MarkdownNegotiationBundle\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Edouard Courty",
+            "email": "edouard.courty2@gmail.com",
+            "homepage": "https://github.com/EdouardCourty"
+        }
+    ],
+    "scripts": {
+        "test": "phpunit tests",
+        "test-unit": "phpunit tests/Unit/",
+        "test-functional": "phpunit tests/Functional/",
+        "test-integration": "phpunit tests/Integration/",
+        "test-fast": "@test-unit",
+        "phpstan": "phpstan analyse --memory-limit=-1",
+        "cs-fix": "php-cs-fixer fix --config .php-cs-fixer.php",
+        "cs-check": "php-cs-fixer fix --config .php-cs-fixer.php --dry-run --diff",
+        "qa": [
+            "@phpstan",
+            "@cs-check",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

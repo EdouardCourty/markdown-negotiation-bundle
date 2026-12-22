@@ -1,0 +1,10 @@
+markdown_negotiation:
+    mappings:
+        'mapped.html.twig': 'custom/mapped.md.twig'
+    ignore_selectors:
+        - '.cookie-banner'
+    keep_selectors:
+        - '.keep-me'
+    cache:
+        pool: markdown_test_pool
+        ttl: 60

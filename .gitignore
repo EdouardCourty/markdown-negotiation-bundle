@@ -1,0 +1,10 @@
+/vendor/
+/composer.lock
+/.idea/
+.DS_Store
+/.php-cs-fixer.cache
+/.phpunit.cache/
+.phpunit.result.cache
+/tests/App/var/
+/tests/App/config/reference.php
+/tests/App/config/schema.json

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>My page</title>
+    <meta name="description" content="A description">
+    <link rel="canonical" href="https://example.test/page">
+    <meta property="og:type" content="article">
+    {% set markdownUrl = markdown_alternate_url() %}
+    {% if markdownUrl %}<link rel="alternate" type="text/markdown" href="{{ markdownUrl }}">{% endif %}
+</head>
+<body>
+<header><a href="/">Site header</a></header>
+<main id="main-content">
+    <nav aria-label="breadcrumb" data-md="keep"><a href="/">Home</a> / Page</nav>
+    <h1>Title</h1>
+    <p>Hello <strong>world</strong> with <a href="/articles/x">a link</a>.</p>
+    <div class="cookie-banner">cookies</div>
+    <form><input name="q"></form>
+    <div data-md="ignore">ignored block</div>
+    <aside>aside block</aside>
+    <nav>pagination block</nav>
+    <nav class="keep-me">kept nav</nav>
+    <svg><title>icon</title></svg>
+    {% markdown_only %}Preamble *raw* _kept_ as-is{% endmarkdown_only %}
+    {% html_only %}<p>HTML only</p>{% endhtml_only %}
+    {% do md_meta({'tags': ['News', 'Café']}) %}
+</main>
+<footer>Site footer</footer>
+</body>
+</html>
