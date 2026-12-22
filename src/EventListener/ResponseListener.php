@@ -70,6 +70,15 @@ final class ResponseListener
             return;
         }
 
+        if ('' === $content) {
+            // HEAD (or any empty body): nothing to convert, only advertise the representation that a GET would return.
+            if ($this->isHtml($response->headers->get('Content-Type'))) {
+                $response->headers->set('Content-Type', MediaType::MARKDOWN . '; charset=utf-8');
+            }
+
+            return;
+        }
+
         if (true === $context->markdownTemplateRendered) {
             $markdown = $this->renderer->prepareMarkdownTemplateOutput($content, $context);
         } elseif ($this->isHtml($response->headers->get('Content-Type'))) {

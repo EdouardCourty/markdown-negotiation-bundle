@@ -114,6 +114,18 @@ final class NegotiationTest extends WebTestCase
         self::assertStringStartsWith('text/markdown', (string) self::request('/page.md', self::BROWSER_ACCEPT)->getResponse()->headers->get('Content-Type'));
     }
 
+    public function testHeadRequestOnAMarkdownUrlDoesNotFail(): void
+    {
+        self::ensureKernelShutdown();
+        $client = self::createClient();
+        $client->request('HEAD', '/page.md');
+        $response = $client->getResponse();
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringStartsWith('text/markdown', (string) $response->headers->get('Content-Type'));
+        self::assertSame('', (string) $response->getContent());
+    }
+
     public function testIndexMdIsTheRoot(): void
     {
         $response = self::request('/index.md', null)->getResponse();
