@@ -3,6 +3,12 @@
 This file contains information about every addition, update and deletion in the `ecourty/markdown-negotiation-bundle` bundle.
 It is recommended to read this file before updating the bundle to a new version.
 
+## v1.0.1 (2026-12-22)
+
+### Fixed
+
+- A `HEAD` request on a Markdown URL (`<url>.md` or `Accept: text/markdown`) no longer returns a 500 (`The HTML document has no root element`). An empty or whitespace-only body is not converted; the response only advertises `Content-Type: text/markdown`.
+
 ## v1.0.0 (2026-12-22)
 
 First stable release. Requires PHP 8.4+ and Symfony 8.1+.
