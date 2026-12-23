@@ -3,6 +3,10 @@
 This file contains information about every addition, update and deletion in the `ecourty/markdown-negotiation-bundle` bundle.
 It is recommended to read this file before updating the bundle to a new version.
 
+## v1.0.2 (2026-12-23)
+
+Same code as v1.0.1, republished under a new number: Packagist did not re-import 1.0.1 after its first tag (`v1.0.1`) had been deleted. Use `^1.0.2`.
+
 ## v1.0.1 (2026-12-22)
 
 ### Fixed

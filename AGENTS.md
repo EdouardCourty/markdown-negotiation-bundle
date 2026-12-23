@@ -99,7 +99,9 @@ when the output of the extraction/conversion pipeline changes (invalidates cache
 ## Releases
 
 - User-visible changes go under `## Unreleased` in `CHANGELOG.md`; a release renames it `## vX.Y.Z (YYYY-MM-DD)`.
-- Tags have no `v` prefix (`1.0.0`).
+- **Always tag without the `v` prefix** (`1.0.2`, never `v1.0.2`), annotated, on the commit of `main` that holds the CHANGELOG entry. The CHANGELOG headings keep the `vX.Y.Z` form.
+- Packagist imports a tag through the GitHub webhook as soon as it is pushed, so get the name right the first time: it does not re-import a version that was deleted by hand (neither a retag nor "Update" brings it back). If a tag is wrong, publish the next patch number instead of deleting and recreating.
+- Check that the commit is the intended one before tagging (`git log -1`, clean working tree): never chain `git tag` after a failed commit.
 
 ## References
 
